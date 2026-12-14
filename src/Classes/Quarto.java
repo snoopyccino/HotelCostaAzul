@@ -1,0 +1,83 @@
+package Classes;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Quarto {
+	
+	private int numero;
+	private String categoria;
+	private double valorDiaria;
+	private int capacidade;
+	private List<Servico> servicosInclusos;
+	
+	public Quarto(int numero, String categoria, double valorDiaria, int capacidade) {
+		
+		this.numero = numero;
+		this.categoria = categoria;
+		this.valorDiaria = valorDiaria;
+		this.capacidade = capacidade;
+		this.servicosInclusos = new ArrayList<>();
+	}
+
+	public int getNumero() {
+		return numero;
+	}
+
+	public void setNumero(int numero) {
+		this.numero = numero;
+	}
+
+	public String getCategoria() {
+		return categoria;
+	}
+
+	public void setCategoria(String categoria) {
+		this.categoria = categoria;
+	}
+
+	public double getValorDiaria() {
+		return valorDiaria;
+	}
+
+	public void setValorDiaria(double valorDiaria) {
+		this.valorDiaria = valorDiaria;
+	}
+
+	public int getCapacidade() {
+		return capacidade;
+	}
+
+	public void setCapacidade(int capacidade) {
+		this.capacidade = capacidade;
+	}
+
+	public List<Servico> getServicosInclusos() {
+		return servicosInclusos;
+	}
+
+	public void AdicionarServico(Servico servico) {
+		servicosInclusos.add(servico);
+	}
+	
+	public double CalcularDiaria() {
+		
+		double total = valorDiaria;
+		
+		for (Servico s : servicosInclusos) {
+			total += s.getValor();
+		}
+		
+		return total;
+	}
+	
+	@Override
+	public String toString() {
+		return "\nNumero do quarto: " + numero + "\nCategoria: " + categoria + "\nvalor da diaria: R$ " + CalcularDiaria() + "\nCapacidade: " +
+	capacidade + "\nServicos inclusos: " + servicosInclusos;
+	
+	}
+	
+	
+	
+}
