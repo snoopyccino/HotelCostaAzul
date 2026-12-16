@@ -68,6 +68,6 @@ public class Hospede {
 	
 	@Override
 	public String toString() {
-		return "Nome: " + nome + "\nCPF: " + CPF + "\nTelefone: " + telefone + "\nQuantidade de pessoas: " + quantidadePessoas + "\nID:" + id;
+		return "Nome: " + nome + "\nCPF: " + CPF + "\nTelefone: " + telefone + "\nQuantidade de pessoas: " + quantidadePessoas + "\nID:" + id + "\nTipo de hospede: Familia" ;
 	}
 }
