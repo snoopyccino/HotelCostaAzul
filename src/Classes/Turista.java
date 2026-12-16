@@ -4,8 +4,8 @@ public class Turista extends Hospede {
 	
 	private String destino;
 
-	public Turista(String nome, String CPF, String telefone, int quantidadePessoas, String destino) {
-		super(nome, CPF, telefone, quantidadePessoas);
+	public Turista(String nome, String CPF, String telefone, int quantidadePessoas, String destino, int id) {
+		super(nome, CPF, telefone, quantidadePessoas, id);
 		this.destino = destino;
 	}
 

@@ -130,13 +130,13 @@ public class Hotel {
         Servico estacionamento = BuscarServico("Estacionamento");
         Servico transporte = BuscarServico("Transporte");
  
-        listaQuartos.add(new QuartoStandard(101, cafe));
-        listaQuartos.add(new QuartoStandard(102, cafe));
+        listaQuartos.add(new QuartoStandard(101, cafe, false));
+        listaQuartos.add(new QuartoStandard(102, cafe, true));
  
-        listaQuartos.add(new QuartoLuxo(201, cafe, estacionamento));
-        listaQuartos.add(new QuartoLuxo(202, cafe, estacionamento));
+        listaQuartos.add(new QuartoLuxo(201, cafe, estacionamento, false));
+        listaQuartos.add(new QuartoLuxo(202, cafe, estacionamento, true));
  
-        listaQuartos.add(new Suite(301, cafe, estacionamento, transporte));
+        listaQuartos.add(new Suite(301, cafe, estacionamento, transporte, false));
     }
  
     private Servico BuscarServico(String nome) {
@@ -247,7 +247,7 @@ public class Hotel {
                 System.out.println("Digite o destino:");
                 String destino = lerTexto();
  
-                h1 = new Turista(nome, cpf, telefone, quantidade, destino);
+                h1 = new Turista(nome, cpf, telefone, quantidade, destino, id);
                 break;
  
             case 2:
@@ -255,12 +255,12 @@ public class Hotel {
                 System.out.println("Digite o nome da empresa:");
                 String empresa = lerTexto();
  
-                h1 = new Profissional(nome, cpf, telefone, quantidade, empresa);
+                h1 = new Profissional(nome, cpf, telefone, quantidade, empresa, id);
                 break;
  
             case 3:
  
-                h1 = new Hospede(nome, cpf, telefone, quantidade);
+                h1 = new Hospede(nome, cpf, telefone, quantidade, id);
                 break;
  
             default:

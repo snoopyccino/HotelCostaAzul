@@ -4,9 +4,9 @@ public class Profissional extends Hospede {
 	
 	private String empresa;
 	
-	public Profissional(String nome, String CPF, String telefone, int quantidadePessoas, String empresa) {
+	public Profissional(String nome, String CPF, String telefone, int quantidadePessoas, String empresa, int id) {
 		
-		super(nome, CPF, telefone, quantidadePessoas);
+		super(nome, CPF, telefone, quantidadePessoas, id);
 		this.empresa = empresa;
 	}
 
