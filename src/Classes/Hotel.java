@@ -203,8 +203,7 @@ public class Hotel {
  
         System.out.println("Digite o CPF:");
         String cpf = lerEFormatarCpf();
-        
-        System.out.println("Digite o ID:");
+  
         id++;
  
         if (BuscarHospede(id) != null) {
