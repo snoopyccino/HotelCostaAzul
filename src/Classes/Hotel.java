@@ -455,6 +455,9 @@ public class Hotel {
                     break;
  
                 case 5:
+                	for(Hospede h : listaHospedes) {
+                		System.out.println("Hospede: " + h.getNome() + "\nID:" + h.getId());
+                	}
                     RealizarReserva();
                     break;
  
