@@ -53,8 +53,7 @@ public class Hotel {
             if (telefone.length() == 11) {
  
                 telefone = telefone.replaceFirst(
-                        "(\\d{2})(\\d{5})(\\d{4})",
-                        "($1) $2-$3");
+                        "(\\d{2})(\\d{5})(\\d{4})","($1) $2-$3");
  
                 return telefone;
             }
@@ -74,8 +73,7 @@ public class Hotel {
             if (cpf.length() == 11) {
  
                 cpf = cpf.replaceFirst(
-                        "(\\d{3})(\\d{3})(\\d{3})(\\d{2})",
-                        "$1.$2.$3-$4");
+                        "(\\d{3})(\\d{3})(\\d{3})(\\d{2})","$1.$2.$3-$4");
  
                 return cpf;
             }
@@ -153,11 +151,11 @@ public class Hotel {
         return null;
     }
  
-    private Hospede BuscarHospede(String cpf) {
+    private Hospede BuscarHospede(int id) {
  
         for (Hospede h : listaHospedes) {
  
-            if (h.getCPF().equals(cpf)) {
+            if (h.getId() == id) {
                 return h;
             }
         }
@@ -177,17 +175,7 @@ public class Hotel {
         return null;
     }
  
-    private boolean VerificarServicoIncluso(Quarto quarto, Servico servico) {
- 
-        for (Servico s : quarto.getServicosInclusos()) {
- 
-            if (s.getNome().equalsIgnoreCase(servico.getNome())) {
-                return true;
-            }
-        }
- 
-        return false;
-    }
+   
  
     private boolean VerificarServicoContratado(Reserva reserva, Servico servico) {
  
@@ -201,23 +189,15 @@ public class Hotel {
         return false;
     }
  
-    private boolean VerificarDisponibilidade(Quarto quarto,
-            LocalDate entrada, LocalDate saida) {
+    private boolean VerificarDisponibilidade(Quarto quarto) {
  
         for (Reserva r : listaReservas) {
  
-            if (r.getQuarto().getNumero() == quarto.getNumero()
-                    && r.getStatus().equalsIgnoreCase("Confirmada")) {
- 
-                if (entrada.isBefore(r.getDataSaida())
-                        && saida.isAfter(r.getDataEntrada())) {
- 
-                    return false;
+            if (!r.getQuarto().isOcupado()) {
+            	return true;
                 }
             }
-        }
- 
-        return true;
+        return false;
     }
  
     public void CadastrarHospede() {
@@ -229,8 +209,11 @@ public class Hotel {
  
         System.out.println("Digite o CPF:");
         String cpf = lerEFormatarCpf();
+        
+        System.out.println("Digite o ID:");
+        int id = lerInteiro();
  
-        if (BuscarHospede(cpf) != null) {
+        if (BuscarHospede(id) != null) {
  
             System.out.println("Ja existe um hospede cadastrado com esse CPF.");
             return;
@@ -334,10 +317,10 @@ public class Hotel {
  
         System.out.println("\n===== REALIZAR RESERVA =====");
  
-        System.out.println("Digite o CPF do hospede:");
-        String cpf = lerEFormatarCpf();
+        System.out.println("Digite ID do hospede:");
+        int id = lerInteiro();
  
-        Hospede hospede = BuscarHospede(cpf);
+        Hospede hospede = BuscarHospede(id);
  
         if (hospede == null) {
  
@@ -374,7 +357,7 @@ public class Hotel {
             return;
         }
  
-        if (!VerificarDisponibilidade(quarto, entrada, saida)) {
+        if (!VerificarDisponibilidade(quarto)) {
  
             System.out.println("Quarto indisponivel para esse periodo.");
             return;
@@ -404,7 +387,7 @@ public class Hotel {
  
                 System.out.println("Servico nao encontrado.");
  
-            } else if (VerificarServicoIncluso(quarto, servico)) {
+            } else if (quarto.verificarServicoIncluso(servico)) {
  
                 System.out.println("Esse servico ja esta incluso no quarto.");
  

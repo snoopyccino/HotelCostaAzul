@@ -9,16 +9,29 @@ public class Quarto {
 	private String categoria;
 	private double valorDiaria;
 	private int capacidade;
+	private boolean ocupado;
 	private List<Servico> servicosInclusos;
 	
-	public Quarto(int numero, String categoria, double valorDiaria, int capacidade) {
+	public Quarto(int numero, String categoria, double valorDiaria, int capacidade, boolean ocupado) {
 		
 		this.numero = numero;
 		this.categoria = categoria;
 		this.valorDiaria = valorDiaria;
 		this.capacidade = capacidade;
 		this.servicosInclusos = new ArrayList<>();
+		this.ocupado = ocupado;
 	}
+
+	
+	public boolean isOcupado() {
+		return ocupado;
+	}
+
+
+	public void setOcupado(boolean ocupado) {
+		this.ocupado = ocupado;
+	}
+
 
 	public int getNumero() {
 		return numero;
@@ -59,6 +72,18 @@ public class Quarto {
 	public void AdicionarServico(Servico servico) {
 		servicosInclusos.add(servico);
 	}
+	
+	 public boolean verificarServicoIncluso(Servico servico) {
+		 
+	        for (Servico s : this.getServicosInclusos()) {
+	 
+	            if (s.getNome().equalsIgnoreCase(servico.getNome())) {
+	                return true;
+	            }
+	        }
+	 
+	        return false;
+	    }
 	
 	public double CalcularDiaria() {
 		

@@ -5,15 +5,34 @@ public class Hospede {
 	private String nome;
 	private String CPF;
 	private String telefone;
+	private int id;
 	private int quantidadePessoas;
 	
-	public Hospede(String nome, String CPF, String telefone, int quantidadePessoas) {
+	public Hospede(String nome, String CPF, String telefone, int quantidadePessoas, int id) {
 		
 		this.nome = nome;
 		this.CPF = CPF;
 		this.telefone = telefone;
 		this.quantidadePessoas = quantidadePessoas;
+		this.id = id;
 	}
+	
+	
+	
+
+	public int getId() {
+		return id;
+	}
+
+
+
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+
+
 
 	public String getNome() {
 		return nome;
