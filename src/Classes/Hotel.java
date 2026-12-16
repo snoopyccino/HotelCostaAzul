@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
  
 public class Hotel {
- 
+ private int id = 0;
     private final Scanner ler = new Scanner(System.in);
  
     private List<Hospede> listaHospedes;
@@ -205,7 +205,7 @@ public class Hotel {
         String cpf = lerEFormatarCpf();
         
         System.out.println("Digite o ID:");
-        int id = lerInteiro();
+        id++;
  
         if (BuscarHospede(id) != null) {
  
