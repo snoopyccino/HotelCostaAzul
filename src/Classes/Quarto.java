@@ -31,7 +31,15 @@ public class Quarto {
 	public void setOcupado(boolean ocupado) {
 		this.ocupado = ocupado;
 	}
-
+	
+public String situacaoQuarto() {
+	if(ocupado == true) {
+		return "Disponivel";
+	} else if(ocupado == false) {
+		return "Ocupado";
+	}
+	return null;
+}
 
 	public int getNumero() {
 		return numero;
@@ -99,7 +107,7 @@ public class Quarto {
 	@Override
 	public String toString() {
 		return "\nNumero do quarto: " + numero + "\nCategoria: " + categoria + "\nvalor da diaria: R$ " + CalcularDiaria() + "\nCapacidade: " +
-	capacidade + "\nServicos inclusos: " + servicosInclusos;
+	capacidade + "\nServicos inclusos: " + servicosInclusos + "\nSituacao quarto: " + situacaoQuarto() + "\n";
 	
 	}
 	

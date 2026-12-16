@@ -13,17 +13,16 @@ public class Reserva {
 	private LocalDate dataEntrada;
 	private LocalDate dataSaida;
 	private List<Servico> servicosContratados;
-	private String status;
+	
 	
 	  public Reserva(int codigoReserva, Hospede hospede, Quarto quarto,
-	            LocalDate dataEntrada, LocalDate dataSaida, String status) {
+	            LocalDate dataEntrada, LocalDate dataSaida) {
 	 
 	        this.codigoReserva = codigoReserva;
 	        this.hospede = hospede;
 	        this.quarto = quarto;
 	        this.dataEntrada = dataEntrada;
 	        this.dataSaida = dataSaida;
-	        this.status = status;
 	        this.servicosContratados = new ArrayList<>();
 	    }
 	 
@@ -71,13 +70,7 @@ public class Reserva {
 	        return servicosContratados;
 	    }
 	 
-	    public String getStatus() {
-	        return status;
-	    }
 	 
-	    public void setStatus(String status) {
-	        this.status = status;
-	    }
 	 
 	    public void AdicionarServico(Servico servico) {
 	        servicosContratados.add(servico);
@@ -108,7 +101,6 @@ public class Reserva {
 	                "\nData de saida: " + dataSaida +
 	                "\nQuantidade de diarias: " + CalcularDiarias() +
 	                "\nServicos contratados: " + servicosContratados +
-	                "\nStatus: " + status +
 	                "\nValor total: R$ " + CalcularTotal();
 	    }
 	}

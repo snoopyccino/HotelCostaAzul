@@ -21,9 +21,30 @@ public class Hotel {
         listaQuartos = new ArrayList<>();
         listaServicos = new ArrayList<>();
         listaReservas = new ArrayList<>();
+        
+        
+        
+        listaServicos.add(new Servico(
+                "Cafe da manha", "Cafe da manha incluso", 20.00));
  
-        CadastrarServicos();
-        CadastrarQuartos();
+        listaServicos.add(new Servico(
+                "Estacionamento", "Vaga de estacionamento", 30.00));
+ 
+        listaServicos.add(new Servico(
+                "Transporte", "Transporte para o hospede", 50.00));
+        
+        Servico cafe = BuscarServico("Cafe da manha");
+        Servico estacionamento = BuscarServico("Estacionamento");
+        Servico transporte = BuscarServico("Transporte");
+ 
+        listaQuartos.add(new QuartoStandard(101, cafe, false));
+        listaQuartos.add(new QuartoStandard(102, cafe, true));
+ 
+        listaQuartos.add(new QuartoLuxo(201, cafe, estacionamento, false));
+        listaQuartos.add(new QuartoLuxo(202, cafe, estacionamento, true));
+ 
+        listaQuartos.add(new Suite(301, cafe, estacionamento, transporte, false));
+ 
     }
  
     private String lerTexto() {
@@ -112,33 +133,6 @@ public class Hotel {
         }
     }
  
-    private void CadastrarServicos() {
- 
-        listaServicos.add(new Servico(
-                "Cafe da manha", "Cafe da manha incluso", 20.00));
- 
-        listaServicos.add(new Servico(
-                "Estacionamento", "Vaga de estacionamento", 30.00));
- 
-        listaServicos.add(new Servico(
-                "Transporte", "Transporte para o hospede", 50.00));
-    }
- 
-    private void CadastrarQuartos() {
- 
-        Servico cafe = BuscarServico("Cafe da manha");
-        Servico estacionamento = BuscarServico("Estacionamento");
-        Servico transporte = BuscarServico("Transporte");
- 
-        listaQuartos.add(new QuartoStandard(101, cafe, false));
-        listaQuartos.add(new QuartoStandard(102, cafe, true));
- 
-        listaQuartos.add(new QuartoLuxo(201, cafe, estacionamento, false));
-        listaQuartos.add(new QuartoLuxo(202, cafe, estacionamento, true));
- 
-        listaQuartos.add(new Suite(301, cafe, estacionamento, transporte, false));
-    }
- 
     private Servico BuscarServico(String nome) {
  
         for (Servico s : listaServicos) {
@@ -215,7 +209,7 @@ public class Hotel {
  
         if (BuscarHospede(id) != null) {
  
-            System.out.println("Ja existe um hospede cadastrado com esse CPF.");
+            System.out.println("Ja existe um hospede cadastrado com esse ID.");
             return;
         }
  
@@ -319,28 +313,23 @@ public class Hotel {
  
         System.out.println("Digite ID do hospede:");
         int id = lerInteiro();
- 
         Hospede hospede = BuscarHospede(id);
  
         if (hospede == null) {
- 
             System.out.println("Hospede nao encontrado.");
             return;
         }
  
         System.out.println("Digite o numero do quarto:");
         int numero = lerInteiro();
- 
         Quarto quarto = BuscarQuarto(numero);
  
         if (quarto == null) {
- 
             System.out.println("Quarto nao encontrado.");
             return;
         }
- 
-        if (hospede.getQuantidadePessoas() > quarto.getCapacidade()) {
- 
+
+        if (hospede.getQuantidadePessoas() > quarto.getCapacidade()) { 
             System.out.println("A quantidade de pessoas ultrapassa a capacidade do quarto.");
             return;
         }
@@ -352,25 +341,23 @@ public class Hotel {
         LocalDate saida = lerData();
  
         if (!saida.isAfter(entrada)) {
- 
             System.out.println("A data de saida deve ser posterior a entrada.");
             return;
         }
  
-        if (!VerificarDisponibilidade(quarto)) {
- 
+        if (VerificarDisponibilidade(quarto)) {
             System.out.println("Quarto indisponivel para esse periodo.");
             return;
         }
  
         int codigo = listaReservas.size() + 1;
- 
-        Reserva reserva = new Reserva(
-                codigo, hospede, quarto, entrada, saida, "Confirmada");
+        quarto.setOcupado(false);
+        Reserva reserva = new Reserva(codigo, hospede, quarto, entrada, saida);
+ System.out.println();
  
         ExibirServicos();
  
-        System.out.println("\nDeseja contratar algum servico adicional?");
+        System.out.println("Deseja contratar algum servico adicional?");
         System.out.println("1 - Sim");
         System.out.println("2 - Nao");
  
